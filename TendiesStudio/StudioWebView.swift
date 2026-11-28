@@ -37,6 +37,7 @@ struct StudioWebView: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { self.webView = webView }
 
+        @available(iOS 18.4, *)
         func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping ([URL]?) -> Void) {
             pendingCompletion = completionHandler
             let choose = UIAlertController(title: "Importer un fichier", message: "Choisissez une source", preferredStyle: .actionSheet)
@@ -61,7 +62,7 @@ struct StudioWebView: UIViewRepresentable {
             choose.addAction(UIAlertAction(title: "Annuler", style: .cancel) { [weak self] _ in
                 self?.pendingCompletion?(nil); self?.pendingCompletion = nil
             })
-            if let popover = choose.popoverPresentationController { popover.sourceView = webView; popover.sourceRect = CGRect(x: webView?.bounds.midX ?? 0, y: webView?.bounds.midY ?? 0, width: 1, height: 1) }
+            if let popover = choose.popoverPresentationController { popover.sourceView = webView; popover.sourceRect = CGRect(x: webView.bounds.midX, y: webView.bounds.midY, width: 1, height: 1) }
             present(choose)
         }
 
