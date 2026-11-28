@@ -1,0 +1,23 @@
+name: TendiesStudio
+options:
+  bundleIdPrefix: com.tendiesstudio
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+targets:
+  TendiesStudio:
+    type: application
+    platform: iOS
+    sources:
+      - path: TendiesStudio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tendiesstudio.ios
+        PRODUCT_NAME: Tendies Studio
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
